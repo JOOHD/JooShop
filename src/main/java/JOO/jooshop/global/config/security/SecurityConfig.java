@@ -122,8 +122,10 @@ public class SecurityConfig {
 
         http
                 .securityMatcher("/**")
+                // CSRF 토큰은 Thymeleaf 폼의 hidden 필드(_csrf)로 전달되고, 화면 JS는 이 쿠키를 읽지 않는다.
+                // 그래서 withHttpOnlyFalse()가 아니라 기본(HttpOnly) 쿠키 저장소를 쓴다.
                 .csrf(csrf -> csrf
-                        .csrfTokenRepository(CookieCsrfTokenRepository.withHttpOnlyFalse())
+                        .csrfTokenRepository(new CookieCsrfTokenRepository())
                 )
                 .cors(cors -> cors.configurationSource(corsConfigurationSource))
                 .sessionManagement(session -> session.sessionCreationPolicy(SessionCreationPolicy.IF_REQUIRED))
