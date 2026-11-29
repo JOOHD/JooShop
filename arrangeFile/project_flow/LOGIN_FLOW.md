@@ -153,8 +153,9 @@ shouldNotFilter() 예외 (JWT 검증 생략):
 |------|------|
 | **역할** | Access/Refresh 토큰을 HttpOnly 쿠키로 응답에 추가 |
 | **핵심** | `app.secure: false/true` 하나로 로컬↔운영 쿠키 정책 자동 분기 |
-| **로컬** | `SameSite=Lax, Secure=false` |
-| **운영** | `SameSite=None, Secure=true` |
+| **공통** | `HttpOnly`, `SameSite=Lax` 고정 (None 사용 안 함 — 화면과 API가 같은 출처이고, API 체인은 CSRF 토큰 검사를 끄고 있어 Lax가 방어선) |
+| **로컬(HTTP)** | `Secure=false` |
+| **운영(HTTPS)** | `Secure=true` |
 | **사용처** | FormLoginSuccessHandler, OAuth2LoginSuccessHandler, EmailVerificationController, CustomLogoutFilter, TokenController |
 
 ---

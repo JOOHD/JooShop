@@ -106,8 +106,9 @@ JWT는 Stateless라 서버에서 토큰을 강제 무효화할 수 없는 게 �
 `TokenCookieWriter` 하나로 집중하고 `app.secure` 값 하나로 로컬↔운영 쿠키 정책을 자동 분기.
 
 ```
-로컬: SameSite=Lax, Secure=false
-운영: SameSite=None, Secure=true (OAuth2 크로스 도메인 대응)
+HttpOnly + SameSite=Lax 고정, Secure는 app.secure로만 분기
+로컬(HTTP): Secure=false / 운영(HTTPS): Secure=true
+(화면과 API가 같은 출처라 SameSite=None이 필요 없고, API 체인은 CSRF 토큰 검사를 끄고 있어 Lax가 방어선이라 None을 제거함)
 ```
 
 **로그인 방식**

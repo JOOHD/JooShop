@@ -2442,7 +2442,7 @@ Form Login + 세션 방식:
 | **Secure** | HTTPS에서만 쿠키 전송 | Set-Cookie 헤더 |
 | **SameSite=Strict** | 타 사이트 요청 시 쿠키 전혀 안 보냄 | Set-Cookie 헤더 |
 | **SameSite=Lax** | 타 사이트의 GET (최상위 이동)만 허용 | Set-Cookie 헤더 |
-| **SameSite=None** | 크로스 사이트 전송 허용 (Secure=true 필수) | 운영 환경 OAuth2 |
+| **SameSite=None** | 크로스 사이트 전송 허용 (Secure=true 필수). JooShop은 같은 출처라 사용하지 않음 | 별도 도메인 프론트가 필요할 때만 |
 | **XSS** | 악성 스크립트 삽입 공격 → HttpOnly로 토큰 보호 | 입력값 검증, CSP |
 | **CSRF** | 쿠키 자동전송 악용 → SameSite 또는 CSRF 토큰으로 방어 | 세션/쿠키 방식에서 필요 |
 | **CORS** | 브라우저 정책 — 다른 Origin API 호출 차단 | Spring CorsConfig |
@@ -2476,7 +2476,7 @@ public WebMvcConfigurer corsConfigurer() {
 
 ```
 내 프로젝트 선택: JWT + HttpOnly 쿠키
-→ Access Token: HttpOnly 쿠키 (SameSite=Lax/None)
+→ Access Token: HttpOnly 쿠키 (SameSite=Lax, Secure는 HTTPS일 때)
 → Refresh Token: HttpOnly 쿠키 (DB 저장 + Redis TTL)
 → CSRF 방어: SameSite 설정으로 대부분 방어
 ```

@@ -27,25 +27,15 @@ public class TokenCookieWriter {
      * Access/Refresh Token을 쿠키로 응답에 추가한다.
      */
     public void write(HttpServletResponse response, String accessToken, String refreshToken) {
-        if (secureCookie) {
-            CookieUtil.addSecureCookie(response, ACCESS_COOKIE_NAME, accessToken, ACCESS_MAX_AGE);
-            CookieUtil.addSecureCookie(response, REFRESH_COOKIE_NAME, refreshToken, REFRESH_MAX_AGE);
-        } else {
-            CookieUtil.addLocalCookie(response, ACCESS_COOKIE_NAME, accessToken, ACCESS_MAX_AGE);
-            CookieUtil.addLocalCookie(response, REFRESH_COOKIE_NAME, refreshToken, REFRESH_MAX_AGE);
-        }
+        CookieUtil.addAuthCookie(response, ACCESS_COOKIE_NAME, accessToken, ACCESS_MAX_AGE, secureCookie);
+        CookieUtil.addAuthCookie(response, REFRESH_COOKIE_NAME, refreshToken, REFRESH_MAX_AGE, secureCookie);
     }
 
     /**
      * 로그아웃 시 Access/Refresh Token 쿠키를 만료 처리한다.
      */
     public void clear(HttpServletResponse response) {
-        if (secureCookie) {
-            CookieUtil.deleteSecureCookie(response, ACCESS_COOKIE_NAME);
-            CookieUtil.deleteSecureCookie(response, REFRESH_COOKIE_NAME);
-        } else {
-            CookieUtil.deleteLocalCookie(response, ACCESS_COOKIE_NAME);
-            CookieUtil.deleteLocalCookie(response, REFRESH_COOKIE_NAME);
-        }
+        CookieUtil.deleteAuthCookie(response, ACCESS_COOKIE_NAME, secureCookie);
+        CookieUtil.deleteAuthCookie(response, REFRESH_COOKIE_NAME, secureCookie);
     }
 }

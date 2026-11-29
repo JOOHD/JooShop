@@ -572,7 +572,7 @@ flowchart TD
 | 실결제 검증 | 결제 승인 이후 실제 결제 완료·취소는 테스트 결제창 제약으로 자동 테스트까지만 | 시나리오 수동 검증 |
 | HTTPS | 없음(포트폴리오라 의도적으로 생략) | Nginx + Let's Encrypt |
 | 모니터링 | 없음 | Actuator + 알림 |
-| CSRF(API 체인) | 쿠키 인증인데 API 체인 CSRF 비활성, SameSite 정책에 의존 | HTTPS 적용 후 정책 강화 |
+| CSRF(API 체인) | JWT를 쿠키로 받는데 API 체인은 CSRF 토큰 검사를 끔 → `SameSite=Lax`(None 제거)에 방어를 의존. GET은 상태 변경 금지가 전제 | 필요하면 API 체인에도 CSRF 토큰 또는 Origin 검사 추가 |
 | DB | EC2 내 컨테이너 | RDS |
 
 ---

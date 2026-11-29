@@ -12,7 +12,7 @@ import java.nio.charset.StandardCharsets;
  * JWT를 HttpOnly Cookie에 저장하거나 요청 쿠키에서 읽고,
  * 로그아웃 시 만료 쿠키로 삭제한다.
  *
- * 쿠키 저장 정책(Secure/SameSite 분기)은 TokenCookieWriter가 담당한다.
+ * 어떤 쿠키를 언제 내려줄지(Secure 여부 분기)는 TokenCookieWriter가 담당한다.
  * CookieUtil은 쿠키 생성/조회/삭제의 저수준 구현에 집중한다.
  */
 public final class CookieUtil {
@@ -20,43 +20,28 @@ public final class CookieUtil {
     private CookieUtil() {}
 
     /**
-     * 운영 환경용 인증 쿠키 생성
-     * SameSite=None, Secure=true, HttpOnly=true
+     * 인증 쿠키 생성: HttpOnly, SameSite=Lax 고정. Secure 여부만 환경(HTTPS 여부)에 따라 달라진다.
+     *
+     * SameSite=None을 쓰지 않는 이유:
+     * 화면(Thymeleaf)과 API가 같은 출처라 크로스 사이트 쿠키 전송이 필요 없고,
+     * /api/** 체인은 CSRF 토큰 검사를 끄고 있어 "다른 사이트에서 온 요청에는 쿠키를 붙이지 않는" Lax가
+     * 사실상 CSRF 방어선이기 때문이다. None이면 이 방어선이 사라진다.
      */
-    public static void addSecureCookie(
+    public static void addAuthCookie(
             HttpServletResponse response,
             String name,
             String value,
-            int maxAgeSeconds
+            int maxAgeSeconds,
+            boolean secure
     ) {
-        addCookie(response, name, value, maxAgeSeconds, true, "None");
+        addCookie(response, name, value, maxAgeSeconds, secure, "Lax");
     }
 
     /**
-     * 로컬 개발 환경용 인증 쿠키 생성
-     * SameSite=Lax, Secure=false, HttpOnly=true
+     * 인증 쿠키 삭제 (Max-Age=0). 삭제도 생성과 같은 속성으로 내려야 브라우저가 같은 쿠키로 인식한다.
      */
-    public static void addLocalCookie(
-            HttpServletResponse response,
-            String name,
-            String value,
-            int maxAgeSeconds
-    ) {
-        addCookie(response, name, value, maxAgeSeconds, false, "Lax");
-    }
-
-    /**
-     * 운영 환경용 쿠키 삭제 (Max-Age=0)
-     */
-    public static void deleteSecureCookie(HttpServletResponse response, String name) {
-        addCookie(response, name, "", 0, true, "None");
-    }
-
-    /**
-     * 로컬 환경용 쿠키 삭제 (Max-Age=0)
-     */
-    public static void deleteLocalCookie(HttpServletResponse response, String name) {
-        addCookie(response, name, "", 0, false, "Lax");
+    public static void deleteAuthCookie(HttpServletResponse response, String name, boolean secure) {
+        addCookie(response, name, "", 0, secure, "Lax");
     }
 
     /**
