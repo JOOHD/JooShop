@@ -28,7 +28,9 @@ public class AdminOrderListResponse {
     private Long orderId;
     private String ordererName;
     private String phoneNumber;
-    private BigDecimal totalPrice;
+    private BigDecimal totalPrice;      // 상품 합계 (배송비 제외)
+    private BigDecimal deliveryFee;     // 배송비
+    private BigDecimal payAmount;       // 결제 금액 = 상품 합계 + 배송비 (화면의 "총 결제금액")
     private String status;
     private LocalDateTime orderDate;
     private String productSummary;
@@ -42,6 +44,8 @@ public class AdminOrderListResponse {
                 .ordererName(order.getOrdererName())
                 .phoneNumber(order.getPhoneNumber())
                 .totalPrice(order.getTotalPrice())
+                .deliveryFee(order.getDeliveryFee())
+                .payAmount(order.getPayAmount())
                 .status(order.getPaymentStatus().name())
                 .orderDate(order.getOrderDay())
                 .productSummary(order.getProductNameSummary())

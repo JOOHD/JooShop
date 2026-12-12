@@ -86,6 +86,9 @@ dependencies {
     implementation 'jakarta.validation:jakarta.validation-api:3.0.0'
     implementation 'org.hibernate.validator:hibernate-validator:7.0.2.Final'
 
+    // === 엑셀 다운로드 (관리자 주문) ===
+    implementation 'org.apache.poi:poi-ooxml:5.2.5'
+
     // === QueryDSL (Jakarta) ===
     implementation "com.querydsl:querydsl-jpa:${querydslVersion}:jakarta"
     annotationProcessor "com.querydsl:querydsl-apt:${querydslVersion}:jakarta"

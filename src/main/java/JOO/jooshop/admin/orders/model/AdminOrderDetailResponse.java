@@ -29,7 +29,9 @@ public class AdminOrderDetailResponse {
     private String address;
     private String detailAddress;
     private String postCode;
-    private BigDecimal totalPrice;
+    private BigDecimal totalPrice;      // 상품 합계 (배송비 제외)
+    private BigDecimal deliveryFee;     // 배송비
+    private BigDecimal payAmount;       // 결제 금액 = 상품 합계 + 배송비
     private String status;
     private LocalDateTime orderDate;
     private String productSummary;
@@ -47,6 +49,8 @@ public class AdminOrderDetailResponse {
                 .detailAddress(order.getDetailAddress())
                 .postCode(order.getPostCode())
                 .totalPrice(order.getTotalPrice())
+                .deliveryFee(order.getDeliveryFee())
+                .payAmount(order.getPayAmount())
                 .status(order.getPaymentStatus().name())
                 .orderDate(order.getOrderDay())
                 .productSummary(order.getProductNameSummary())

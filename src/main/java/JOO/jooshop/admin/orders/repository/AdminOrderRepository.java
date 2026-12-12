@@ -1,21 +1,16 @@
 package JOO.jooshop.admin.orders.repository;
 
 import JOO.jooshop.order.entity.Orders;
-import org.springframework.data.domain.Sort;
 import org.springframework.data.jpa.repository.EntityGraph;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.stereotype.Repository;
 
-import java.util.List;
 import java.util.Optional;
 
 @Repository
 public interface AdminOrderRepository extends JpaRepository<Orders, Long> {
 
-    /**
-     * 관리자 주문 목록 조회
-     */
-    List<Orders> findAll(Sort sort);
+    // 목록 조회(조건·페이징)는 AdminOrderQueryRepository(QueryDSL)에서 처리한다.
 
     /**
      * 관리자 주문 상세 조회
